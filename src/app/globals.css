@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── DESIGN SYSTEM ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Color System */
+  --color-bg: #09090f;
+  --color-bg-2: #111118;
+  --color-bg-3: #1a1a24;
+
+  --color-accent: #4f8ef7;
+  --color-accent-2: #7eb3ff;
+  --color-accent-glow: rgba(79, 142, 247, 0.18);
+
+  --color-text: #f0f0f5;
+  --color-text-2: #9999b0;
+
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-2: rgba(79, 142, 247, 0.25);
+
+  /* Typography */
+  --font-head: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+
+  /* Border Radius */
+  --radius-card: 14px;
+
+  /* Animation */
+  --animate-pulse: pulse 2s infinite;
+  --animate-blink: blink 0.7s step-end infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── BASE STYLES ── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── CUSTOM ANIMATIONS ── */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Ensure sections sit above noise overlay */
+section,
+footer,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth select styling for dark backgrounds */
+select option {
+  background: #1a1a24;
+  color: #f0f0f5;
 }
